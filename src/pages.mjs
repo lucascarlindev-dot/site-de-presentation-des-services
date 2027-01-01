@@ -35,6 +35,9 @@ export default L => {
   const donnees = ['Est-ce que nos fichiers vont entraîner ChatGPT ?', 'Non, vos données ne servent pas à entraîner des modèles d’IA. Elles sont traitées dans un cadre conforme au RGPD, avec un accord de sous-traitance écrit (article 28) qui liste les prestataires autorisés. Un hébergement chez vous ou dans l’Union européenne est possible, selon votre préférence.'];
   const arret = ['Si on arrête, on perd tout ?', 'Non. Ce qui est construit vous appartient, avec une documentation claire pour qu’un autre puisse reprendre. La maintenance est facultative.'];
   const equipe = ['Mon équipe va-t-elle s’en servir ?', 'Elle participe dès le cadrage, et tout se passe là où elle travaille déjà : mail, CRM, drive, messagerie. Pas de nouvel onglet à ouvrir.'];
+  const ia = ['C’est de l’IA ?', 'Oui, L’Adjoint s’appuie sur des outils d’IA. Mais ce n’est pas ce que vous achetez. Vous achetez du temps récupéré, un périmètre cadré, et la garantie qu’un humain valide ce qui engage votre entreprise. L’IA est un moyen, pas la promesse.'];
+  const auditDuree = ['L’audit express, c’est 2 semaines à temps plein ?', 'Non. C’est 3 à 4 jours de travail réel, étalés sur 2 semaines. Ce qui dépasse — analyse des chiffres, rédaction du plan — se fait en dehors des jours facturables. Un audit ne glisse jamais au-delà de 4 jours sans être requalifié en mission.'];
+  const factureElectronique = ['Je ne suis pas prêt pour la facture électronique.', 'C’est normal, personne ne l’est encore. On vous accompagne sur la mise en conformité, en vous connectant à une plateforme partenaire. Réception en septembre 2026 pour tout le monde, émission en 2027-2028 selon votre taille. Et c’est souvent le bon moment pour automatiser le reste de l’admin en même temps.'];
   const informatique = ['Je ne suis pas à l’aise avec l’informatique. C’est un problème ?', 'Non, c’est même le cas de la plupart des patrons pour qui on a conçu L’Adjoint. Vous expliquez votre métier, on s’occupe de la technique.'];
   const logiciel = ['Est-ce que je dois changer de logiciel ?', 'On part de ce que vous avez, même si c’est Excel et un carnet. La seule exception est la facture électronique : la loi impose de passer par une plateforme agréée, et on vous y accompagne.'];
 
@@ -54,7 +57,7 @@ export default L => {
   ${final(m.finTitre, 'Vingt minutes au téléphone. Vous racontez une semaine normale, on vous dit ce qui peut être allégé.')}`;
 
   return [
-  { slug: 'accueil', titre: 'L’Adjoint, le bras droit administratif des PME de terrain', desc: 'Devis, factures, relances, plannings : L’Adjoint les prépare, vous validez. Pour les entreprises de dépannage, de propreté et de paysage.', html: `
+  { slug: 'accueil', titre: "L'Adjoint — Automatisation IA pour PME de terrain", desc: "L'Adjoint automatise devis, factures, relances et plannings pour les PME de terrain grâce à l'IA. Diagnostic gratuit de 20 min. Vous restez propriétaire de tout.", html: `
   <section class="bande"><div class="duo"><div class="pile"><h1>Votre bras droit administratif.</h1>
     <p class="lead">L’Adjoint automatise devis, factures, relances et plannings des PME de terrain. Vous ne recrutez pas, vous ne changez pas votre façon de travailler.</p>
     ${cta()}<p class="petit">20 minutes au téléphone, avec ${prenom} directement.</p></div>
@@ -101,9 +104,9 @@ export default L => {
   <section class="bande"><div class="duo haut"><div class="pile"><h2>La facture électronique est déjà là</h2></div><div class="pile">
     <p class="lead">Depuis le 1er septembre 2026, toute entreprise assujettie à la TVA doit pouvoir recevoir ses factures au format électronique. Les PME et les micro-entreprises devront aussi les émettre ainsi à partir du 1er septembre 2027.</p>
     <p>On vous relie à une plateforme partenaire et on en profite pour alléger le reste. Cet accompagnement est compris dans chaque pilote.</p></div></div></section>
-  <section class="bande sable"><div class="tete"><h2>Les trois questions qu’on nous pose</h2></div>${faq([donnees, arret, equipe])}</section>` },
+  <section class="bande sable"><div class="tete"><h2>Les trois questions qu’on nous pose</h2></div>${faq([donnees, arret, equipe, ia, auditDuree, factureElectronique])}</section>` },
 
-  { slug: 'depannage', titre: 'Dépannage : devis, relances et appels manqués | L’Adjoint', desc: 'Pour les plombiers, serruriers, électriciens et chauffagistes : les demandes sont notées pendant l’intervention, les devis et les relances préparés.', html: metier({
+  { slug: 'depannage', titre: "Automatisation IA pour entreprises de dépannage — L'Adjoint", desc: "Devis, plannings, relances, factures : L'Adjoint automatise l'admin des entreprises de dépannage grâce à l'IA. Récupérez des heures sans recruter. Diagnostic gratuit.", html: metier({
     nom: 'dépannage', prix: P.depannage,
     h1: 'Vous perdez des appels parce que vous êtes en intervention.',
     intro: 'Les mains prises, le téléphone sonne. Le client appelle le suivant sur la liste. L’Adjoint prend la demande, prépare la suite, et vous rappelez en sachant déjà de quoi il s’agit.',
@@ -118,7 +121,7 @@ export default L => {
       ['Et si c’est une vraie urgence ?', 'Vous fixez les critères, par exemple une fuite active ou une porte claquée. Dans ce cas, vous êtes prévenu tout de suite.']],
     finTitre: 'Combien d’appels avez-vous manqués cette semaine ?' }) },
 
-  { slug: 'proprete', titre: 'Propreté : plannings, pointages et factures | L’Adjoint', desc: 'Pour les entreprises de propreté : plannings, pointages, factures, relances et contrats préparés site par site.', html: metier({
+  { slug: 'proprete', titre: "Automatisation IA pour entreprises de propreté — L'Adjoint", desc: "Plannings, pointages, devis, factures : L'Adjoint automatise l'admin des entreprises de propreté grâce à l'IA. Récupérez des heures sans recruter. Diagnostic gratuit.", html: metier({
     nom: 'propreté', prix: P.proprete,
     h1: 'Un contrat signé, c’est dix tâches admin qui commencent.',
     intro: 'Un nouveau site, c’est un planning, des agents, des pointages, une facture chaque mois et un renouvellement à ne pas rater. L’Adjoint tient le fil, vous gardez les clients et les équipes.',
@@ -133,7 +136,7 @@ export default L => {
       ['Mes agents devront-ils installer quelque chose ?', 'On part de votre façon actuelle de pointer. Le diagnostic sert justement à vérifier ce qui peut être relié tel quel.']],
     finTitre: 'Et si le prochain contrat n’ajoutait pas une soirée de travail ?' }) },
 
-  { slug: 'paysagisme', titre: 'Paysagisme : devis, saison et contrats d’entretien | L’Adjoint', desc: 'Pour les paysagistes et les entreprises d’espaces verts : devis, plannings saisonniers, relances et contrats d’entretien préparés pour vous.', html: metier({
+  { slug: 'paysagisme', titre: "Automatisation IA pour paysagistes — L'Adjoint", desc: "Devis, plannings, relances, factures : L'Adjoint automatise l'admin des paysagistes et entreprises d'espaces verts grâce à l'IA. Récupérez des heures sans recruter.", html: metier({
     nom: 'paysagisme', prix: P.paysagisme,
     h1: 'La saison commence, et l’admin aussi.',
     intro: 'Au printemps, tout le monde veut son devis la même semaine. Vous êtes dehors du matin au soir. L’Adjoint prépare les devis, le planning et le suivi des contrats pendant que vous êtes sur le terrain.',
@@ -148,7 +151,7 @@ export default L => {
       ['Et hors saison, ça sert à quoi ?', 'Aux renouvellements de contrats, aux relances de paiement et à la préparation de la saison suivante.']],
     finTitre: 'Préparez la saison avant qu’elle vous rattrape' }) },
 
-  { slug: 'tarifs', titre: 'Prix : diagnostic, audit, pilotes et maintenance | L’Adjoint', desc: `Des prix clairs, annoncés à l’avance : diagnostic gratuit, audit express à ${P.audit} HT, pilotes à partir de ${P.depannage} HT. Pas d’abonnement obligatoire.`, html: `
+  { slug: 'tarifs', titre: "Prix : diagnostic, audit, pilotes et maintenance — L'Adjoint", desc: "Diagnostic gratuit, audit express 1 900 €, pilotes à partir de 2 900 € : tous les tarifs L'Adjoint annoncés à l'avance. Sans abonnement obligatoire.", html: `
   <section class="bande"><div class="tete"><h1>Des prix clairs, annoncés à l’avance.</h1><p>Pas de devis surprise, pas d’abonnement obligatoire. Voilà ce que ça coûte, en HT.</p></div>
     <div><table class="prix"><thead><tr><th>Offre</th><th>Ce que ça comprend</th><th>Prix HT</th></tr></thead><tbody>${[
       ['Diagnostic', '20 minutes au téléphone pour comprendre votre semaine et vous dire si on peut vous aider.', 'Gratuit'],
@@ -157,7 +160,7 @@ export default L => {
       ['Pilote dépannage ou paysagisme', 'Une première tâche prise en charge dans vos outils, prise en main et documentation comprises.', `<small>À partir de</small>${P.depannage}`],
       ['Pilote propreté', 'La même chose, avec plusieurs sites, agents et contrats à croiser.', `<small>À partir de</small>${P.proprete}`],
       ['Maintenance', 'Surveillance, corrections et ajustements. Facultative.', `<small>À partir de</small>${P.maintenance}`],
-      ['Extension', 'D’autres tâches, une fois le pilote réussi.', `<small>Sur devis, à partir de</small>${P.extension}`],
+      ['Extension', 'D’autres tâches, une fois le pilote réussi.', '<small>Sur devis, après pilote réussi</small>'],
     ].map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
     <p style="margin:26px 0">Les prix des pilotes sont des planchers. Le périmètre exact est arrêté pendant le diagnostic, et vous connaissez le montant définitif avant de signer.</p>${cta()}</div></section>
   ${lancement}
@@ -171,10 +174,11 @@ export default L => {
   <section class="bande"><div class="tete"><h2>Vos questions sur les prix</h2></div>${faq([
     ['Y a-t-il un abonnement ?', 'Aucun abonnement obligatoire. Vous payez le pilote une fois et il vous appartient. La maintenance se prend si vous la voulez.'],
     ['Pourquoi « à partir de » pour les pilotes ?', 'Parce que deux entreprises n’ont ni les mêmes outils ni les mêmes habitudes. Le diagnostic fixe le périmètre, puis le devis fixe le prix.'],
-    ['Et si je n’ai pas besoin de vous ?', 'On vous le dit pendant le diagnostic. Il est gratuit et ne vous engage à rien.']])}</section>
+    ['Et si je n’ai pas besoin de vous ?', 'On vous le dit pendant le diagnostic. Il est gratuit et ne vous engage à rien.'],
+    auditDuree, factureElectronique])}</section>
   ${final('Vingt minutes pour savoir si ça vaut le coup', 'Vous racontez, on écoute, et on vous dit franchement ce qu’on en pense.')}` },
 
-  { slug: 'a-propos', titre: 'À propos : un atelier, pas une agence | L’Adjoint', desc: 'Qui est derrière L’Adjoint, et comment on travaille avec les PME de terrain.', html: `
+  { slug: 'a-propos', titre: "L'Adjoint — Un atelier d'automatisation IA pour PME de terrain", desc: "L'Adjoint est un atelier d'automatisation IA pour PME de terrain. Un seul interlocuteur : le fondateur. Pas d'agence, pas de SaaS.", html: `
   <section class="bande"><div class="duo"><div class="pile"><h1>Un atelier, pas une agence.</h1>
     <p class="lead">L’Adjoint construit des assistants administratifs pour les entreprises de terrain, celles où le patron fait encore beaucoup lui-même.</p>
     <p>Vous parlez directement à ${todo(c.fondateur, 'Prénom')}, du premier appel jusqu’à la mise en route.</p></div>
@@ -203,8 +207,8 @@ export default L => {
       <button class="btn">Demander mon rappel</button><p id="retour" role="status"></p>
       <p class="petit">Vos coordonnées servent uniquement à vous rappeler. <a href="${L('mentions-legales')}">En savoir plus</a></p></form></div></div></section>` },
 
-  { slug: 'recommander', titre: 'Recommander L’Adjoint : 30 % sur le pilote', desc: 'Vous connaissez une entreprise de terrain débordée par l’admin ? Présentez-la-nous et touchez 30 % du pilote.', html: `
-  <section class="bande"><div class="duo"><div class="pile"><h1>Vous connaissez un patron débordé par l’admin ?</h1><p class="lead">Présentez-le-nous. S’il signe un pilote, vous touchez 30 % de son montant HT, versés sous 24 h après encaissement effectif du pilote réglé par le client, selon les termes du contrat d’apporteur d’affaires.</p>${cta('Proposer un contact')}</div>
+  { slug: 'recommander', titre: "Recommandez L'Adjoint — 30 % pour vous", desc: "Vous connaissez un dirigeant de PME qui perd du temps sur l'admin ? Recommandez L'Adjoint et touchez 30 % du montant du pilote encaissé, payés sous 24 h.", html: `
+  <section class="bande"><div class="duo"><div class="pile"><h1>Recommandez L’Adjoint. Touchez 30 %.</h1><p class="lead">Présentez-le-nous. S’il signe un pilote, vous touchez 30 % de son montant HT, versés sous 24 h après encaissement effectif du pilote réglé par le client, selon les termes du contrat d’apporteur d’affaires.</p>${cta('Proposer un contact')}</div>
     <div class="pile" style="justify-items:stretch">${feuille('Votre commission', '30 %', dl([['Pilote signé', '2 900 € HT'], ['Votre part', '870 €'], ['Versement', 'sous 24 h']]) + '<p class="note">Sous 24 h après encaissement effectif du pilote.</p>')}</div></div></section>
   <section class="bande sable"><div class="trois">
     <div><h3>Pour qui</h3><p>Artisans, experts-comptables, agences locales, consultants : toute personne en contact avec des entreprises de terrain.</p></div>
