@@ -1,0 +1,9 @@
+# Générés par : node build.mjs
+dist/
+apercu/
+
+node_modules/
+.env
+.env.*
+*.zip
+.DS_Store
