@@ -36,7 +36,7 @@ export default L => {
   const arret = ['Si on arrête, on perd tout ?', 'Non. Ce qui est construit vous appartient, avec une documentation claire pour qu’un autre puisse reprendre. La maintenance est facultative.'];
   const equipe = ['Mon équipe va-t-elle s’en servir ?', 'Elle participe dès le cadrage, et tout se passe là où elle travaille déjà : mail, CRM, drive, messagerie. Pas de nouvel onglet à ouvrir.'];
   const ia = ['C’est de l’IA ?', 'Oui, L’Adjoint s’appuie sur des outils d’IA. Mais ce n’est pas ce que vous achetez. Vous achetez du temps récupéré, un périmètre cadré, et la garantie qu’un humain valide ce qui engage votre entreprise. L’IA est un moyen, pas la promesse.'];
-  const auditDuree = ['L’audit express, c’est 2 semaines à temps plein ?', `Non. C’est 3 à 4 jours de travail réel, étalés sur 2 semaines. Ce n’est pas 2 semaines à temps plein. Le prix est fixe : ${P.audit}, quel que soit le temps réel passé.${c.lancement ? ` Pour les 3 places de lancement, il est de ${PL.audit}.` : ''}`];
+  const auditDuree = ['L’audit express, c’est 2 semaines à temps plein ?', `Non. C’est 3 à 4 jours de travail réel, étalés sur 2 semaines. Ce n’est pas 2 semaines à temps plein. Le prix est fixe : ${P.audit}, quel que soit le temps réel passé. Si l’offre de lancement est encore active, elle s’applique en plus.`];
   const factureElectronique = ['Je ne suis pas prêt pour la facture électronique.', 'Vous n’êtes pas le seul. On vous accompagne sur la mise en conformité, en vous connectant à une plateforme partenaire. La réception est obligatoire depuis septembre 2026 pour tout le monde, et l’émission le sera en septembre 2027 pour les PME. Et c’est souvent le bon moment pour automatiser le reste de l’admin en même temps.'];
   const informatique = ['Je ne suis pas à l’aise avec l’informatique. C’est un problème ?', 'Non, c’est même le cas de la plupart des patrons pour qui on a conçu L’Adjoint. Vous expliquez votre métier, on s’occupe de la technique.'];
   const logiciel = ['Est-ce que je dois changer de logiciel ?', 'On part de ce que vous avez, même si c’est Excel et un carnet. La seule exception est la facture électronique : la loi impose de passer par une plateforme agréée, et on vous y accompagne.'];
@@ -221,6 +221,7 @@ export default L => {
     <h3>Hébergeur</h3><p>${todo(c.legal.hebergeur, 'Nom, adresse et téléphone de l’hébergeur')}</p>
     <h3>Vos données</h3><p>Le formulaire recueille votre nom, votre téléphone, votre métier et ce que vous choisissez d’écrire. Ces informations servent uniquement à vous rappeler. Durée de conservation : ${todo(c.legal.conservation, 'durée')}.</p>
     <p>Vous pouvez demander à les consulter, les corriger ou les effacer : ${todo(c.email, 'e-mail')}. En cas de désaccord, vous pouvez saisir la CNIL.</p>
+    <p>Les données collectées via le formulaire de contact sont conservées pendant 3 ans à compter du dernier contact avec l’entreprise, conformément aux recommandations de la CNIL.</p>
     <h3>Cookies</h3><p>Ce site n’en dépose aucun et ne mesure pas votre visite.</p></div></section>` },
   ];
 };
