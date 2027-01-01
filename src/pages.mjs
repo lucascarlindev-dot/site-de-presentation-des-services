@@ -36,8 +36,8 @@ export default L => {
   const arret = ['Si on arrête, on perd tout ?', 'Non. Ce qui est construit vous appartient, avec une documentation claire pour qu’un autre puisse reprendre. La maintenance est facultative.'];
   const equipe = ['Mon équipe va-t-elle s’en servir ?', 'Elle participe dès le cadrage, et tout se passe là où elle travaille déjà : mail, CRM, drive, messagerie. Pas de nouvel onglet à ouvrir.'];
   const ia = ['C’est de l’IA ?', 'Oui, L’Adjoint s’appuie sur des outils d’IA. Mais ce n’est pas ce que vous achetez. Vous achetez du temps récupéré, un périmètre cadré, et la garantie qu’un humain valide ce qui engage votre entreprise. L’IA est un moyen, pas la promesse.'];
-  const auditDuree = ['L’audit express, c’est 2 semaines à temps plein ?', 'Non. C’est 3 à 4 jours de travail réel, étalés sur 2 semaines. Ce qui dépasse — analyse des chiffres, rédaction du plan — se fait en dehors des jours facturables. Un audit ne glisse jamais au-delà de 4 jours sans être requalifié en mission.'];
-  const factureElectronique = ['Je ne suis pas prêt pour la facture électronique.', 'C’est normal, personne ne l’est encore. On vous accompagne sur la mise en conformité, en vous connectant à une plateforme partenaire. Réception en septembre 2026 pour tout le monde, émission en 2027-2028 selon votre taille. Et c’est souvent le bon moment pour automatiser le reste de l’admin en même temps.'];
+  const auditDuree = ['L’audit express, c’est 2 semaines à temps plein ?', 'Non. C’est 3 à 4 jours de travail réel, étalés sur 2 semaines. Ce n’est pas 2 semaines à temps plein. Le prix est fixe : 1 900 €, quel que soit le temps réel passé.'];
+  const factureElectronique = ['Je ne suis pas prêt pour la facture électronique.', 'Vous n’êtes pas le seul. On vous accompagne sur la mise en conformité, en vous connectant à une plateforme partenaire. La réception est obligatoire depuis septembre 2026 pour tout le monde, et l’émission le sera en septembre 2027 pour les PME. Et c’est souvent le bon moment pour automatiser le reste de l’admin en même temps.'];
   const informatique = ['Je ne suis pas à l’aise avec l’informatique. C’est un problème ?', 'Non, c’est même le cas de la plupart des patrons pour qui on a conçu L’Adjoint. Vous expliquez votre métier, on s’occupe de la technique.'];
   const logiciel = ['Est-ce que je dois changer de logiciel ?', 'On part de ce que vous avez, même si c’est Excel et un carnet. La seule exception est la facture électronique : la loi impose de passer par une plateforme agréée, et on vous y accompagne.'];
 
@@ -104,7 +104,7 @@ export default L => {
   <section class="bande"><div class="duo haut"><div class="pile"><h2>La facture électronique est déjà là</h2></div><div class="pile">
     <p class="lead">Depuis le 1er septembre 2026, toute entreprise assujettie à la TVA doit pouvoir recevoir ses factures au format électronique. Les PME et les micro-entreprises devront aussi les émettre ainsi à partir du 1er septembre 2027.</p>
     <p>On vous relie à une plateforme partenaire et on en profite pour alléger le reste. Cet accompagnement est compris dans chaque pilote.</p></div></div></section>
-  <section class="bande sable"><div class="tete"><h2>Les trois questions qu’on nous pose</h2></div>${faq([donnees, arret, equipe, ia, auditDuree, factureElectronique])}</section>` },
+  <section class="bande sable"><div class="tete"><h2>Les questions qu’on nous pose</h2></div>${faq([donnees, arret, equipe, ia, auditDuree, factureElectronique])}</section>` },
 
   { slug: 'depannage', titre: "Automatisation IA pour entreprises de dépannage — L'Adjoint", desc: "Devis, plannings, relances, factures : L'Adjoint automatise l'admin des entreprises de dépannage grâce à l'IA. Récupérez des heures sans recruter. Diagnostic gratuit.", html: metier({
     nom: 'dépannage', prix: P.depannage,
