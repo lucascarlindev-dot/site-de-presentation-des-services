@@ -28,5 +28,7 @@ export const config = {
     tva: '',
     // À REMPLIR PAR LE FONDATEUR — bloquant pour la mise en ligne
     hebergeur: '',
+    // À REMPLIR PAR LE FONDATEUR — bloquant pour la mise en ligne
+    conservation: '',     // durée de conservation des demandes du formulaire, ex. 12 mois
   },
 };
