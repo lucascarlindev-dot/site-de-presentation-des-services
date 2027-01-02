@@ -5,32 +5,40 @@ export const todo = (v, nom) => v || `<mark>${nom} à compléter</mark>`;
 export default L => {
   const photo = `<img class="portrait" src="photo.webp" width="880" height="1085" alt="${c.fondateur}, fondateur de L’Adjoint">`;
   const cta = (t = 'Demander un diagnostic gratuit') => `<a class="btn" href="${L('contact')}">${t}</a>`;
-  const faq = q => `<dl class="qr">${q.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+  const second = `<a class="btn second" href="${L('tarifs')}">Voir tous les prix</a>`;
+  const etiquette = t => t ? `<p class="etiquette">${t}</p>` : '';
+  const faq = q => `<div class="qr">${q.map(([a, b]) => `<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</div>`;
   const dl = r => `<dl>${r.map(([a, b]) => `<div${a === 'Total HT' ? ' class="total"' : ''}><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
   const feuille = (titre, num, corps, attr = '') => `<article class="feuille" ${attr}><header><b>${titre}</b><span class="num">${num}</span></header>${corps}</article>`;
   const exemple = '<p class="exemple">Exemple fictif, pour montrer le principe.</p>';
   const prenom = c.fondateur.split(' ')[0];
-  const final = (t, p) => `<section class="bande sable"><div class="pile"><h2>${t}</h2><p class="lead">${p}</p><div class="btns">${cta()}<span>ou appelez ${prenom} au <a href="tel:${c.telephone.replace(/\s/g, '')}">${c.telephone}</a></span></div></div></section>`;
+  const final = (t, p) => `<section class="bande final"><div><h2>${t}</h2><p class="lead">${p}</p><div class="btns">${cta()}<span>ou appelez ${prenom} au <a href="tel:${c.telephone.replace(/\s/g, '')}">${c.telephone}</a></span></div></div></section>`;
 
-  const lancement = c.lancement ? `<section class="bande anthracite"><div class="duo haut">
-    <div class="pile"><h2>L’Adjoint démarre : 3 places à -30 %</h2>
-    <p class="lead">On n’a pas encore de cas clients à vous montrer, et on préfère vous le dire. Les 3 premières entreprises paient 30 % de moins. En échange : un cas client documenté, un témoignage et 2 recommandations.</p>
-    ${cta('Demander une place')}</div>
-    <div class="pile"><ul class="offre">
+  const lancement = (n = '') => c.lancement ? `<section class="bande"><div class="pile">${etiquette(n)}<h2>L’Adjoint démarre : 3 places à -30 %</h2>
+    <p class="lead">On n’a pas encore de cas clients à vous montrer, et on préfère vous le dire. Les 3 premières entreprises paient 30 % de moins. En échange : un cas client documenté, un témoignage et 2 recommandations.</p></div>
+    <div class="encart lancement"><ul class="offre">
       <li><span>Pilote dépannage ou paysagisme</span><span><b>dès ${PL.terrain}</b><s>${P.depannage}</s></span></li>
       <li><span>Pilote propreté</span><span><b>dès ${PL.proprete}</b><s>${P.proprete}</s></span></li>
       <li><span>Audit express</span><span><b>${PL.audit}</b><s>${P.audit}</s></span></li></ul>
-    <p class="petit">Prix HT. Une fois les 3 places prises, retour aux tarifs pleins.</p></div></div></section>` : '';
+    <p class="petit">Prix HT. Une fois les 3 places prises, retour aux tarifs pleins.</p>${cta('Demander une place')}</div></section>` : '';
 
-  const coche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5 5L20 6"/></svg>';
-  const gardeFous = `<section class="bande sauge"><div class="tete"><h2>Rien ne part sans votre accord</h2></div><div class="trois garde">
-    <div>${coche}<h3>L’agent reste en interne</h3><p>Il prépare, il trie, il propose. Il n’écrit jamais à un client sans validation.</p></div>
-    <div>${coche}<h3>Un humain valide ce qui engage</h3><p>Nouveaux devis, réclamations et montants de plus de 2 000 € passent par vous, un par un.</p></div>
-    <div>${coche}<h3>Les chiffres sont vérifiés</h3><p>Un script contrôle les calculs, les montants et les dates. Pas de facture inventée.</p></div></div></section>`;
-  const niveaux = `<div class="niveaux">
-    <div><h3>Ça part tout seul</h3><p>Uniquement les messages dont vous avez approuvé le modèle une fois. Par exemple, la relance d’un devis resté 3 jours sans réponse.</p></div>
-    <div><h3>Vous validez le lot</h3><p>Un clic pour ce qui se répète. Par exemple, les 12 factures du 1er du mois.</p></div>
-    <div><h3>Vous validez à l’unité</h3><p>Un nouveau devis, une réclamation, un montant de plus de 2 000 €.</p></div></div>`;
+  const gardeFous = (n = '') => `<section class="bande"><div class="tete">${etiquette(n)}<h2>Rien ne part sans votre accord</h2></div><div class="grille garde">
+    <div class="carte"><h3>L’agent reste en interne</h3><p>Il prépare, il trie, il propose. Il n’écrit jamais à un client sans validation.</p></div>
+    <div class="carte"><h3>Un humain valide ce qui engage</h3><p>Nouveaux devis, réclamations et montants de plus de 2 000 € passent par vous, un par un.</p></div>
+    <div class="carte"><h3>Les chiffres sont vérifiés</h3><p>Un script contrôle les calculs, les montants et les dates. Pas de facture inventée.</p></div></div></section>`;
+  // Les rôles explicites gardent le sens du tableau quand le mobile l'affiche en cartes
+  const niveaux = `<div class="niveaux"><table role="table"><tbody role="rowgroup">${[
+    ['Ça part tout seul', 'Uniquement les messages dont vous avez approuvé le modèle une fois. Par exemple, la relance d’un devis resté 3 jours sans réponse.'],
+    ['Vous validez le lot', 'Un clic pour ce qui se répète. Par exemple, les 12 factures du 1er du mois.'],
+    ['Vous validez à l’unité', 'Un nouveau devis, une réclamation, un montant de plus de 2 000 €.'],
+  ].map(([a, b]) => `<tr role="row"><th scope="row" role="rowheader">${a}</th><td role="cell">${b}</td></tr>`).join('')}</tbody></table></div>`;
+
+  // Schéma de l'accueil : en marches sur grand écran, empilé en dessous de 1024 px
+  const boites = ['Demande reçue', 'L’Adjoint prépare', 'Vous validez', 'C’est envoyé'];
+  const boite = (t, i, x, y, l) => `<g${i === 2 ? ' class="v"' : ''}><rect x="${x + .5}" y="${y + .5}" width="${l - 1}" height="71" rx="8"/><text x="${x + l / 2}" y="${y + 36}">${t}</text></g>`;
+  const fleche = (x, y, l) => `<path d="M${x} ${y + 4}v${l - 9}"/><path class="pointe" d="m${x - 5} ${y + l - 10} 5 5 5-5"/>`;
+  const dessin = (classe, large, pas, x) => `<svg class="schema ${classe}" viewBox="0 0 ${large} ${72 * 4 + pas * 3}" role="img" aria-label="${boites.join(', puis ')}.">${boites.map((t, i) => boite(t, i, x(i), i * (72 + pas), large === 440 ? 236 : large) + (i < 3 ? fleche(large === 440 ? x(i) + 170 : large / 2, i * (72 + pas) + 72, pas) : '')).join('')}</svg>`;
+  const schema = dessin('marches', 440, 44, i => i * 68) + dessin('pile-v', 330, 32, () => 0);
 
   const donnees = ['Est-ce que nos fichiers vont entraîner ChatGPT ?', 'Non, vos données ne servent pas à entraîner des modèles d’IA. Elles sont traitées dans un cadre conforme au RGPD, avec un accord de sous-traitance écrit (article 28) qui liste les prestataires autorisés. Un hébergement chez vous ou dans l’Union européenne est possible, selon votre préférence.'];
   const arret = ['Si on arrête, on perd tout ?', 'Non. Ce qui est construit vous appartient, avec une documentation claire pour qu’un autre puisse reprendre. La maintenance est facultative.'];
@@ -43,68 +51,70 @@ export default L => {
 
   /* ---------- Pages métier ---------- */
   const metier = m => `
-  <section class="bande"><div class="duo"><div class="pile"><h1>${m.h1}</h1><p class="lead">${m.intro}</p>${cta()}</div>
-    <div class="pile" style="justify-items:stretch">${m.feuille}${exemple}</div></div></section>
-  <section class="bande sable"><div class="tete"><h2>${m.momentsTitre}</h2></div>
-    <div class="trois">${m.moments.map(([t, a, b, r]) => `<div><h3>${t}</h3><p>${a}</p><p>${b}</p><p class="reste"><b>Vous gardez la main :</b> ${r}</p></div>`).join('')}</div></section>
-  <section class="bande"><div class="duo haut"><div class="pile"><h2>Le pilote ${m.nom}, à partir de ${m.prix} HT</h2>
+  <section class="bande hero"><div class="pile"><h1>${m.h1}</h1><p class="lead">${m.intro}</p><div class="btns">${cta()}${second}</div></div>
+    <div class="pile large">${m.feuille}${exemple}</div></section>
+  <section class="bande"><div class="tete"><h2>${m.momentsTitre}</h2></div>
+    <div class="grille deux">${m.moments.map(([t, a, b, r]) => `<div class="carte"><h3>${t}</h3><p>${a}</p><p>${b}</p><p><b>Vous gardez la main :</b> ${r}</p></div>`).join('')}</div></section>
+  <section class="bande"><div class="encart"><div class="duo"><div class="pile"><h2>Le pilote ${m.nom}, à partir de ${m.prix} HT</h2>
     <p class="lead">On commence par un seul besoin, clair et isolé. Une fois qu’il tourne, vous décidez de la suite.</p>
-    <div class="btns">${cta()}<a href="${L('tarifs')}">Voir tous les prix</a></div></div>
-    <div class="pile"><h3>On choisit ensemble par quoi commencer</h3><ul class="coches">${m.pack.map(x => `<li>${x}</li>`).join('')}</ul>
-    <h3>Toujours compris</h3><ul class="coches"><li>Le branchement sur vos outils actuels</li><li>Vos règles de validation, écrites noir sur blanc</li><li>La prise en main avec votre équipe et la documentation</li><li>L’accompagnement vers la facture électronique, relié à une plateforme partenaire</li></ul></div></div></section>
-  ${gardeFous}
-  <section class="bande"><div class="tete"><h2>Ce que vous vous demandez sûrement</h2></div>${faq([...m.faq, donnees, arret])}</section>
+    <div class="btns">${cta()}</div><a href="${L('tarifs')}">Voir tous les prix</a></div>
+    <div class="pile"><h3>On choisit ensemble par quoi commencer</h3><ul class="puces">${m.pack.map(x => `<li>${x}</li>`).join('')}</ul>
+    <h3>Toujours compris</h3><ul class="puces"><li>Le branchement sur vos outils actuels</li><li>Vos règles de validation, écrites noir sur blanc</li><li>La prise en main avec votre équipe et la documentation</li><li>L’accompagnement vers la facture électronique, relié à une plateforme partenaire</li></ul></div></div></div></section>
+  ${gardeFous()}
+  <section class="bande"><div class="tete"><h2>Ce que vous vous demandez sûrement</h2></div>${faq([...m.faq, donnees, arret])}
+    <p class="sous"><a class="suite" href="${L('accueil', 'faq')}">Voir toutes les questions</a></p></section>
   ${final(m.finTitre, 'Vingt minutes au téléphone. Vous racontez une semaine normale, on vous dit ce qui peut être allégé.')}`;
 
   return [
   { slug: 'accueil', titre: "L'Adjoint — Automatisation IA pour PME de terrain", desc: "L'Adjoint automatise devis, factures, relances et plannings pour les PME de terrain grâce à l'IA. Diagnostic gratuit de 20 min. Vous restez propriétaire de tout.", html: `
-  <section class="bande"><div class="duo"><div class="pile"><h1>Votre bras droit administratif.</h1>
+  <section class="bande hero"><div class="pile"><h1>Votre bras droit administratif.</h1>
     <p class="lead">L’Adjoint automatise devis, factures, relances et plannings des PME de terrain. Vous ne recrutez pas, vous ne changez pas votre façon de travailler.</p>
-    ${cta()}<p class="petit">20 minutes au téléphone, avec ${prenom} directement.</p></div>
-    ${photo}</div></section>
-  <section class="bande sable"><div class="tete"><h2>Vous êtes sur le terrain. L’admin attend le soir.</h2></div><div class="trois metiers">
-    <a href="${L('depannage')}"><b>Dépannage</b><h3>Vous perdez des appels parce que vous êtes en intervention.</h3><p>Prise d’appel, devis, relances, plannings et factures.</p><span>Voir pour le dépannage</span></a>
-    <a href="${L('proprete')}"><b>Propreté</b><h3>Un contrat signé, c’est dix tâches admin qui commencent.</h3><p>Plannings, pointages, factures, relances et contrats.</p><span>Voir pour la propreté</span></a>
-    <a href="${L('paysagisme')}"><b>Paysagisme</b><h3>La saison commence, et l’admin aussi.</h3><p>Devis, plannings saisonniers, relances et contrats d’entretien.</p><span>Voir pour le paysagisme</span></a></div></section>
-  ${gardeFous}
-  <section class="bande"><div class="duo haut"><div class="pile"><h2>Essayez : validez la journée en trois clics</h2><p class="lead">Vous décidez une fois pour toutes ce qui peut partir seul. Le reste vous attend.</p>${niveaux}</div>
-    <div class="pile" style="justify-items:stretch"><div data-carnet aria-live="polite">
+    <div class="btns">${cta()}${second}</div><p class="petit rassure">20 minutes au téléphone, avec ${prenom} directement.</p></div>
+    <div>${schema}</div></section>
+  <section class="bande"><div class="tete">${etiquette('01 — Pour qui')}<h2>Vous êtes sur le terrain. L’admin attend le soir.</h2></div><div class="grille">
+    <a class="carte" href="${L('depannage')}"><span class="etiquette">Dépannage</span><h3>Vous perdez des appels parce que vous êtes en intervention.</h3><p>Prise d’appel, devis, relances, plannings et factures.</p><span class="suite">Voir pour le dépannage</span></a>
+    <a class="carte" href="${L('proprete')}"><span class="etiquette">Propreté</span><h3>Un contrat signé, c’est dix tâches admin qui commencent.</h3><p>Plannings, pointages, factures, relances et contrats.</p><span class="suite">Voir pour la propreté</span></a>
+    <a class="carte" href="${L('paysagisme')}"><span class="etiquette">Paysagisme</span><h3>La saison commence, et l’admin aussi.</h3><p>Devis, plannings saisonniers, relances et contrats d’entretien.</p><span class="suite">Voir pour le paysagisme</span></a></div></section>
+  ${gardeFous('02 — Les 3 garde-fous')}
+  <section class="bande"><div class="duo milieu"><div class="pile"><h2>Essayez : validez la journée en trois clics</h2><p class="lead">Vous décidez une fois pour toutes ce qui peut partir seul. Le reste vous attend.</p></div>
+    <div class="pile large"><div data-carnet aria-live="polite">
       ${feuille('Devis à valider', 'N° 0214', dl([['Déplacement', '45,00 €'], ['Remplacement mitigeur', '189,00 €'], ['Main d’œuvre, 1 h 30', '87,00 €'], ['Total HT', '321,00 €']]) + '<p class="note">Préparé d’après votre message vocal de 17 h 40 et vos tarifs.</p><div class="btns"><button class="btn valider" type="button" data-tampon="Validé">Valider le devis</button></div>')}
       ${feuille('12 factures à envoyer', '1er du mois', dl([['Contrats d’entretien', '9'], ['Interventions terminées', '3'], ['Montants vérifiés', '12 sur 12'], ['Total HT', '4 860,00 €']]) + '<p class="note">Mêmes clients et mêmes montants que prévu aux contrats.</p><div class="btns"><button class="btn valider" type="button" data-tampon="Lot validé">Valider le lot</button></div>', 'hidden')}
       ${feuille('Relance envoyée', 'N° 0209', dl([['Client', 'M. Morel'], ['Devis sans réponse', 'depuis 3 jours'], ['Modèle utilisé', '« Petite relance »'], ['Approuvé par', 'vous, une fois']]) + '<p class="note">Rien à faire : vous aviez déjà approuvé ce message.</p><div class="btns"><button class="btn valider" type="button" data-tampon="Vu">C’est noté</button></div>', 'hidden')}
       ${feuille('L’admin du jour est faite', 'Terminé', '<p class="note">Un devis validé, douze factures parties, une relance suivie. Vous pouvez retourner sur le chantier.</p><div class="btns"><button class="btn valider" type="button" data-act="debut">Revoir l’exemple</button></div>', 'hidden data-fin')}
-    </div>${exemple}</div></div></section>
-  <section class="bande sable"><div class="tete"><h2>On commence petit, et vous pouvez vous arrêter à chaque étape</h2></div>
-    <div class="trois">
-      <div><h3>Le diagnostic, gratuit</h3><p>20 minutes au téléphone. Où perdez-vous du temps, combien de personnes sont touchées, quels outils utilisez-vous, à quoi ressemble une semaine normale.</p></div>
-      <div><h3>Le pilote, ou l’audit</h3><p>Le besoin est clair ? On construit un premier pilote, en 3 semaines environ. Vous ne savez pas où part votre temps ? L’audit express le trouve en 2 semaines.</p></div>
-      <div><h3>La suite, si ça marche</h3><p>Le pilote fait ses preuves dans votre entreprise. Ensuite seulement, on parle d’élargir à d’autres tâches.</p></div>
-    </div></section>
-  <section class="bande"><div class="tete"><h2>Ce que vous faites le soir, préparé dans la journée</h2></div>
+    </div>${exemple}</div></div>${niveaux}</section>
+  <section class="bande"><div class="tete">${etiquette('03 — Comment ça marche')}<h2>On commence petit, et vous pouvez vous arrêter à chaque étape</h2></div>
+    <ol class="etapes">
+      <li><h3>Le diagnostic, gratuit</h3><p>20 minutes au téléphone. Où perdez-vous du temps, combien de personnes sont touchées, quels outils utilisez-vous, à quoi ressemble une semaine normale.</p></li>
+      <li><h3>Le pilote, ou l’audit</h3><p>Le besoin est clair ? On construit un premier pilote, en 3 semaines environ. Vous ne savez pas où part votre temps ? L’audit express le trouve en 2 semaines.</p></li>
+      <li><h3>La suite, si ça marche</h3><p>Le pilote fait ses preuves dans votre entreprise. Ensuite seulement, on parle d’élargir à d’autres tâches.</p></li></ol></section>
+  <section class="bande"><div class="tete">${etiquette('04 — Ce que fait L’Adjoint')}<h2>Ce que vous faites le soir, préparé dans la journée</h2></div>
     <div class="lignes">${[
       ['Les devis', 'Photos, notes et messages à remettre au propre après le dernier client.', 'Un devis rédigé avec vos tarifs, qu’il ne vous reste qu’à relire.'],
       ['Les relances', 'On y pense trop tard, ou on n’ose pas.', 'Le bon message au bon moment, avec vos mots.'],
       ['Les factures', 'Un paquet à faire d’un coup, en fin de mois.', 'Le lot est prêt, les montants sont vérifiés, vous cliquez.'],
       ['Les plannings', 'Un absent, un imprévu, et dix coups de fil.', 'Une proposition de planning à jour, que vous ajustez.'],
       ['Les appels manqués', 'Un numéro inconnu et pas de message.', 'Une fiche avec le nom, l’adresse, le problème et l’urgence.'],
-    ].map(([a, b, d]) => `<div><h3>${a}</h3><p class="avant">${b}</p><p><strong>Avec L’Adjoint :</strong> ${d}</p></div>`).join('')}</div></section>
-  <section class="bande sable"><div class="duo"><div class="pile"><h2>Moins cher qu’une embauche, et payé une seule fois</h2>
+    ].map(([a, b, d]) => `<div><h3>${a}</h3><p>${b}</p><p><strong>Avec L’Adjoint :</strong> ${d}</p></div>`).join('')}</div></section>
+  <section class="bande"><div class="duo milieu"><div class="pile"><h2>Moins cher qu’une embauche, et payé une seule fois</h2>
     <p class="lead">L’Adjoint ne remplace pas une personne. Il vous évite d’en recruter une juste pour absorber la paperasse.</p>
     <a href="${L('tarifs')}">Voir tous les prix</a></div>
     <div class="barres"><div><span>Une assistante, chaque année</span><i style="width:100%"></i><b>environ 30 000 à 40 000 €</b></div>
     <div class="p"><span>Un pilote L’Adjoint, une fois</span><i style="width:8.3%"></i><b>à partir de ${P.depannage} HT</b></div></div></div></section>
-  <section class="bande"><div class="tete"><h2>Des prix affichés, pas d’abonnement obligatoire</h2></div>
-    <div class="cartes"><div>Diagnostic<strong>Gratuit</strong>20 minutes pour savoir où part votre temps.</div>
-    <div class="c">Pilote, à partir de<strong>${P.depannage} HT</strong>Un besoin clair, automatisé en premier.</div>
-    <div>Audit express<strong>${P.audit} HT</strong>Vous perdez du temps sans savoir où.</div></div>
-    <p><a href="${L('tarifs')}">Voir tous les prix</a></p>
-    <blockquote class="citation">« Si un simple connecteur suffit, je vous le dis et je ne vous vends rien. »</blockquote>
-    <p style="margin-top:14px"><strong>${c.fondateur}</strong>, fondateur de L’Adjoint. Pas de commercial, pas de standard. <a href="${L('a-propos')}">Comment on travaille</a></p></section>
-  ${lancement}
-  <section class="bande"><div class="duo haut"><div class="pile"><h2>La facture électronique est déjà là</h2></div><div class="pile">
-    <p class="lead">Depuis le 1er septembre 2026, toute entreprise assujettie à la TVA doit pouvoir recevoir ses factures au format électronique. Les PME et les micro-entreprises devront aussi les émettre ainsi à partir du 1er septembre 2027.</p>
-    <p>On vous relie à une plateforme partenaire et on en profite pour alléger le reste. Cet accompagnement est compris dans chaque pilote.</p></div></div></section>
-  <section class="bande sable"><div class="tete"><h2>Les questions qu’on nous pose</h2></div>${faq([donnees, arret, equipe, ia, auditDuree, factureElectronique])}</section>` },
+  <section class="bande"><div class="tete">${etiquette('05 — Tarifs')}<h2>Des prix affichés, pas d’abonnement obligatoire</h2></div>
+    <table class="prix court"><thead><tr><th scope="col">Offre</th><th scope="col">Prix HT</th></tr></thead><tbody>${[
+      ['Diagnostic', 'Gratuit', '20 minutes pour savoir où part votre temps.'],
+      ['Pilote, à partir de', `${P.depannage} HT`, 'Un besoin clair, automatisé en premier.'],
+      ['Audit express', `${P.audit} HT`, 'Vous perdez du temps sans savoir où.'],
+    ].map(([a, b, d]) => `<tr><th scope="row">${a}<span class="desc">${d}</span></th><td>${b}</td></tr>`).join('')}</tbody></table>
+    <p class="sous"><a href="${L('tarifs')}">Voir tous les prix</a></p>
+    <div class="signe"><blockquote class="citation">« Si un simple connecteur suffit, je vous le dis et je ne vous vends rien. »</blockquote>
+    <p><strong>${c.fondateur}</strong>, fondateur de L’Adjoint. Pas de commercial, pas de standard. <a href="${L('a-propos')}">Comment on travaille</a></p></div></section>
+  ${lancement('06 — Preuves')}
+  <section class="bande legere"><div class="encart court">${etiquette('07 — Facture électronique')}<h2>La facture électronique est déjà là</h2>
+    <p>Depuis le 1er septembre 2026, toute entreprise assujettie à la TVA doit pouvoir recevoir ses factures au format électronique. Les PME et les micro-entreprises devront aussi les émettre ainsi à partir du 1er septembre 2027.</p>
+    <p>On vous relie à une plateforme partenaire et on en profite pour alléger le reste. Cet accompagnement est compris dans chaque pilote.</p>${cta()}</div></section>
+  <section class="bande" id="faq"><div class="tete">${etiquette('08 — FAQ')}<h2>Les questions qu’on nous pose</h2></div>${faq([donnees, arret, equipe, ia, auditDuree, factureElectronique])}</section>` },
 
   { slug: 'depannage', titre: "Automatisation IA pour entreprises de dépannage — L'Adjoint", desc: "Devis, plannings, relances, factures : L'Adjoint automatise l'admin des entreprises de dépannage grâce à l'IA. Récupérez des heures sans recruter. Diagnostic gratuit.", html: metier({
     nom: 'dépannage', prix: P.depannage,
@@ -152,8 +162,8 @@ export default L => {
     finTitre: 'Préparez la saison avant qu’elle vous rattrape' }) },
 
   { slug: 'tarifs', titre: "Prix : diagnostic, audit, pilotes et maintenance — L'Adjoint", desc: "Diagnostic gratuit, audit express 1 900 €, pilotes à partir de 2 900 € : tous les tarifs L'Adjoint annoncés à l'avance. Sans abonnement obligatoire.", html: `
-  <section class="bande"><div class="tete"><h1>Des prix clairs, annoncés à l’avance.</h1><p>Pas de devis surprise, pas d’abonnement obligatoire. Voilà ce que ça coûte, en HT.</p></div>
-    <div><table class="prix"><thead><tr><th>Offre</th><th>Ce que ça comprend</th><th>Prix HT</th></tr></thead><tbody>${[
+  <section class="bande"><div class="tete"><h1>Des prix clairs, annoncés à l’avance.</h1><p class="lead">Pas de devis surprise, pas d’abonnement obligatoire. Voilà ce que ça coûte, en HT.</p></div>
+    <div><table class="prix trois" role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Offre</th><th scope="col" role="columnheader">Ce que ça comprend</th><th scope="col" role="columnheader">Prix HT</th></tr></thead><tbody role="rowgroup">${[
       ['Diagnostic', '20 minutes au téléphone pour comprendre votre semaine et vous dire si on peut vous aider.', 'Gratuit'],
       ['Session cadrage', '1 heure pour repartir avec un plan clair avant de vous engager.', P.cadrage],
       ['Audit express', '3 à 4 jours de travail sur 2 semaines, pour savoir où part votre temps et par quoi commencer.', P.audit],
@@ -161,16 +171,16 @@ export default L => {
       ['Pilote propreté', 'La même chose, avec plusieurs sites, agents et contrats à croiser.', `<small>À partir de</small>${P.proprete}`],
       ['Maintenance', 'Surveillance, corrections et ajustements. Facultative.', `<small>À partir de</small>${P.maintenance}`],
       ['Extension', 'D’autres tâches, une fois le pilote réussi.', '<small>Sur devis, après pilote réussi</small>'],
-    ].map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table>
-    <p style="margin:26px 0">Les prix des pilotes sont des planchers. Le périmètre exact est arrêté pendant le diagnostic, et vous connaissez le montant définitif avant de signer.</p>${cta()}</div></section>
-  ${lancement}
-  <section class="bande sable"><div class="tete"><h2>Pilote ou audit : par où entrer ?</h2></div><div class="duo haut">
-    <div class="pile"><h3>« Je sais ce qui me prend du temps. »</h3><p>Prenez le pilote. On traite ce point précis, en 3 semaines environ, et vous jugez sur pièce.</p></div>
-    <div class="pile"><h3>« Je perds du temps, mais je ne sais pas où. »</h3><p>Prenez l’audit express. On regarde votre semaine réelle et vous repartez avec un ordre de priorité, que vous continuiez avec nous ou non.</p></div></div></section>
-  <section class="bande"><div class="duo haut"><div class="pile"><h2>Ce que vous recevez avec l’audit express</h2>
+    ].map(([a, d, b]) => `<tr role="row"><th scope="row" role="rowheader">${a}</th><td class="desc" role="cell">${d}</td><td role="cell">${b}</td></tr>`).join('')}</tbody></table>
+    <p class="petit" style="margin:24px 0 32px;max-width:800px">Les prix des pilotes sont des planchers. Le périmètre exact est arrêté pendant le diagnostic, et vous connaissez le montant définitif avant de signer.</p>${cta()}</div></section>
+  ${lancement()}
+  <section class="bande"><div class="tete"><h2>Pilote ou audit : par où entrer ?</h2></div><div class="grille deux">
+    <div class="carte"><h3>« Je sais ce qui me prend du temps. »</h3><p>Prenez le pilote. On traite ce point précis, en 3 semaines environ, et vous jugez sur pièce.</p></div>
+    <div class="carte"><h3>« Je perds du temps, mais je ne sais pas où. »</h3><p>Prenez l’audit express. On regarde votre semaine réelle et vous repartez avec un ordre de priorité, que vous continuiez avec nous ou non.</p></div></div></section>
+  <section class="bande"><div class="duo milieu"><div class="pile"><h2>Ce que vous recevez avec l’audit express</h2>
     <p class="lead">On écoute d’abord votre métier, sans parler d’outils. Puis on compte.</p>
-    <ul class="coches"><li>La première semaine, on échange avec vous et les personnes qui font l’admin</li><li>La deuxième, on chiffre le temps passé et on rédige le plan</li><li>À la fin, vous savez quoi traiter en premier, ce que ça coûte, et ce qu’il vaut mieux laisser tel quel</li></ul></div>
-    <div class="pile" style="justify-items:stretch">${feuille('Extrait d’audit', '8 salariés', dl([['Saisie des factures', '3 h par semaine'], ['Plannings', '2 h 30 par semaine'], ['Relances de devis', '2 h par semaine'], ['Total repéré', '7 h 30 par semaine']]) + '<p class="note">Priorité : les factures. Pour les relances, votre logiciel sait déjà le faire : un réglage suffit, pas besoin de nous.</p>')}${exemple}</div></div></section>
+    <ul class="puces"><li>La première semaine, on échange avec vous et les personnes qui font l’admin</li><li>La deuxième, on chiffre le temps passé et on rédige le plan</li><li>À la fin, vous savez quoi traiter en premier, ce que ça coûte, et ce qu’il vaut mieux laisser tel quel</li></ul></div>
+    <div class="pile large">${feuille('Extrait d’audit', '8 salariés', dl([['Saisie des factures', '3 h par semaine'], ['Plannings', '2 h 30 par semaine'], ['Relances de devis', '2 h par semaine'], ['Total repéré', '7 h 30 par semaine']]) + '<p class="note">Priorité : les factures. Pour les relances, votre logiciel sait déjà le faire : un réglage suffit, pas besoin de nous.</p>')}${exemple}</div></div></section>
   <section class="bande"><div class="tete"><h2>Vos questions sur les prix</h2></div>${faq([
     ['Y a-t-il un abonnement ?', 'Aucun abonnement obligatoire. Vous payez le pilote une fois et il vous appartient. La maintenance se prend si vous la voulez.'],
     ['Pourquoi « à partir de » pour les pilotes ?', 'Parce que deux entreprises n’ont ni les mêmes outils ni les mêmes habitudes. Le diagnostic fixe le périmètre, puis le devis fixe le prix.'],
@@ -179,24 +189,24 @@ export default L => {
   ${final('Vingt minutes pour savoir si ça vaut le coup', 'Vous racontez, on écoute, et on vous dit franchement ce qu’on en pense.')}` },
 
   { slug: 'a-propos', titre: "L'Adjoint — Un atelier d'automatisation IA pour PME de terrain", desc: "L'Adjoint est un atelier d'automatisation IA pour PME de terrain. Un seul interlocuteur : le fondateur. Pas d'agence, pas de SaaS.", html: `
-  <section class="bande"><div class="duo"><div class="pile"><h1>Un atelier, pas une agence.</h1>
+  <section class="bande hero"><div class="pile"><h1>Un atelier, pas une agence.</h1>
     <p class="lead">L’Adjoint construit des assistants administratifs pour les entreprises de terrain, celles où le patron fait encore beaucoup lui-même.</p>
     <p>Vous parlez directement à ${todo(c.fondateur, 'Prénom')}, du premier appel jusqu’à la mise en route.</p></div>
-    ${photo}</div></section>
-  <section class="bande sable"><div class="duo haut"><h2>Le fondateur</h2><div class="pile"><p class="lead">${todo(c.parcours, 'Parcours')}</p></div></div></section>
-  <section class="bande"><div class="tete"><h2>Notre façon de travailler</h2></div><div class="trois">
-    <div><h3>Votre métier d’abord</h3><p>On écoute comment vous travaillez avant de citer le moindre outil.</p></div>
-    <div><h3>Un « non » quand il faut</h3><p>Si un réglage dans votre logiciel suffit, on vous l’indique et on s’arrête là.</p></div>
-    <div><h3>Vous restez propriétaire</h3><p>Ce qu’on construit est à vous, documenté, sans abonnement obligatoire.</p></div></div></section>
-  ${gardeFous}
+    ${photo}</section>
+  <section class="bande"><div class="pile"><h2>Le fondateur</h2><p class="lead">${todo(c.parcours, 'Parcours')}</p></div></section>
+  <section class="bande"><div class="tete"><h2>Notre façon de travailler</h2></div><div class="grille">
+    <div class="carte"><h3>Votre métier d’abord</h3><p>On écoute comment vous travaillez avant de citer le moindre outil.</p></div>
+    <div class="carte"><h3>Un « non » quand il faut</h3><p>Si un réglage dans votre logiciel suffit, on vous l’indique et on s’arrête là.</p></div>
+    <div class="carte"><h3>Vous restez propriétaire</h3><p>Ce qu’on construit est à vous, documenté, sans abonnement obligatoire.</p></div></div></section>
+  ${gardeFous()}
   <section class="bande"><div class="tete"><h2>Avant de vous lancer</h2></div>${faq([informatique, logiciel, equipe])}</section>
-  <section class="bande sable"><div class="pile"><blockquote>Quelqu’un de concret, qui parle votre langue, respecte vos données et livre un premier résultat propre en quelques semaines.</blockquote><p>C’est ce que cherchent la plupart des patrons qu’on a en tête. C’est ce qu’on essaie d’être.</p>${cta()}</div></section>` },
+  <section class="bande final"><div><blockquote class="citation">Quelqu’un de concret, qui parle votre langue, respecte vos données et livre un premier résultat propre en quelques semaines.</blockquote><p>C’est ce que cherchent la plupart des patrons qu’on a en tête. C’est ce qu’on essaie d’être.</p>${cta()}</div></section>` },
 
   { slug: 'contact', titre: 'Réserver un diagnostic gratuit de 20 minutes | L’Adjoint', desc: 'Un appel de 20 minutes, gratuit et sans engagement, pour savoir ce qui peut être allégé dans votre admin.', html: `
-  <section class="bande"><div class="duo haut"><div class="pile"><h1>20 minutes pour y voir clair</h1>
+  <section class="bande"><div class="duo"><div class="pile"><h1>20 minutes pour y voir clair</h1>
     <p class="lead">C’est gratuit et sans engagement. On vous posera quatre questions, vous pouvez déjà y réfléchir :</p>
-    <ul class="coches q"><li>Où perdez-vous le plus de temps ?</li><li>Combien de personnes sont touchées ?</li><li>Quels outils utilisez-vous déjà ?</li><li>À quoi ressemble une semaine normale ?</li></ul>
-    <h3>Vous préférez appeler ?</h3><p>${c.telephone ? `<a href="tel:${c.telephone.replace(/\s/g, '')}">${c.telephone}</a>` : todo('', 'Téléphone')}<br>${c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : todo('', 'E-mail')}</p></div>
+    <ul class="puces"><li>Où perdez-vous le plus de temps ?</li><li>Combien de personnes sont touchées ?</li><li>Quels outils utilisez-vous déjà ?</li><li>À quoi ressemble une semaine normale ?</li></ul>
+    <h2 class="t3">Vous préférez appeler ?</h2><p>${c.telephone ? `<a href="tel:${c.telephone.replace(/\s/g, '')}">${c.telephone}</a>` : todo('', 'Téléphone')}<br>${c.email ? `<a href="mailto:${c.email}">${c.email}</a>` : todo('', 'E-mail')}</p></div>
     <div class="feuille"><header><b>Demande de rappel</b><span class="num">Gratuit</span></header>
     <form id="demande" data-url="${c.formulaire}" style="margin-top:22px">
       <div class="cote"><label for="nom">Votre nom<input id="nom" name="nom" autocomplete="name" required></label>
@@ -208,20 +218,20 @@ export default L => {
       <p class="petit">Vos coordonnées servent uniquement à vous rappeler. <a href="${L('mentions-legales')}">En savoir plus</a></p></form></div></div></section>` },
 
   { slug: 'recommander', titre: "Recommandez L'Adjoint — 30 % pour vous", desc: "Vous connaissez un dirigeant de PME qui perd du temps sur l'admin ? Recommandez L'Adjoint et touchez 30 % du montant du pilote encaissé, payés sous 24 h.", html: `
-  <section class="bande"><div class="duo"><div class="pile"><h1>Recommandez L’Adjoint. Touchez 30 %.</h1><p class="lead">Présentez-le-nous. S’il signe un pilote, vous touchez 30 % de son montant HT, versés sous 24 h après encaissement effectif du pilote réglé par le client, selon les termes du contrat d’apporteur d’affaires.</p>${cta('Proposer un contact')}</div>
-    <div class="pile" style="justify-items:stretch">${feuille('Votre commission', '30 %', dl([['Pilote signé', '2 900 € HT'], ['Votre part', '870 €'], ['Versement', 'sous 24 h']]) + '<p class="note">Sous 24 h après encaissement effectif du pilote.</p>')}</div></div></section>
-  <section class="bande sable"><div class="trois">
-    <div><h3>Pour qui</h3><p>Artisans, experts-comptables, agences locales, consultants : toute personne en contact avec des entreprises de terrain.</p></div>
-    <div><h3>Ce que vous faites</h3><p>Une mise en relation, après signature d’un contrat d’apporteur d’affaires. Pas de vente, pas de négociation, pas de suivi.</p></div>
-    <div><h3>Ce qui compte</h3><p>La commission porte sur le pilote uniquement. L’audit, l’extension et la maintenance n’en font pas partie.</p></div></div></section>` },
+  <section class="bande hero"><div class="pile"><h1>Recommandez L’Adjoint. Touchez 30 %.</h1><p class="lead">Présentez-le-nous. S’il signe un pilote, vous touchez 30 % de son montant HT, versés sous 24 h après encaissement effectif du pilote réglé par le client, selon les termes du contrat d’apporteur d’affaires.</p><div class="btns">${cta('Proposer un contact')}</div></div>
+    <div class="pile large">${feuille('Votre commission', '30 %', `<table><tbody>${[['Pilote signé', '2 900 € HT'], ['Votre part', '870 €'], ['Versement', 'sous 24 h']].map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>` + '<p class="note">Sous 24 h après encaissement effectif du pilote.</p>')}</div></section>
+  <section class="bande"><div class="grille">
+    <div class="carte"><h2 class="t3">Pour qui</h2><p>Artisans, experts-comptables, agences locales, consultants : toute personne en contact avec des entreprises de terrain.</p></div>
+    <div class="carte"><h2 class="t3">Ce que vous faites</h2><p>Une mise en relation, après signature d’un contrat d’apporteur d’affaires. Pas de vente, pas de négociation, pas de suivi.</p></div>
+    <div class="carte"><h2 class="t3">Ce qui compte</h2><p>La commission porte sur le pilote uniquement. L’audit, l’extension et la maintenance n’en font pas partie.</p></div></div></section>` },
 
   { slug: 'mentions-legales', titre: 'Mentions légales et données personnelles | L’Adjoint', desc: 'Mentions légales et politique de données de L’Adjoint.', html: `
   <section class="bande"><div class="pile"><h1>Mentions légales</h1>
-    <h3>Éditeur</h3><p>${todo(c.legal.raisonSociale, 'Raison sociale')}<br>${todo(c.legal.statut, 'Statut et capital')}<br>${todo(c.legal.adresse, 'Adresse')}<br>${c.legal.siret ? 'SIRET : ' + c.legal.siret : todo('', 'SIRET')}<br>${todo(c.legal.tva, 'Numéro de TVA')}<br>Responsable de la publication : ${todo(c.fondateur, 'nom')}<br>${c.telephone}, ${c.email}</p>
-    <h3>Hébergeur</h3><p>${todo(c.legal.hebergeur, 'Nom, adresse et téléphone de l’hébergeur')}</p>
-    <h3>Vos données</h3><p>Le formulaire recueille votre nom, votre téléphone, votre métier et ce que vous choisissez d’écrire. Ces informations servent uniquement à vous rappeler.</p>
+    <h2 class="t3">Éditeur</h2><p>${todo(c.legal.raisonSociale, 'Raison sociale')}<br>${todo(c.legal.statut, 'Statut et capital')}<br>${todo(c.legal.adresse, 'Adresse')}<br>${c.legal.siret ? 'SIRET : ' + c.legal.siret : todo('', 'SIRET')}<br>${todo(c.legal.tva, 'Numéro de TVA')}<br>Responsable de la publication : ${todo(c.fondateur, 'nom')}<br>${c.telephone}, ${c.email}</p>
+    <h2 class="t3">Hébergeur</h2><p>${todo(c.legal.hebergeur, 'Nom, adresse et téléphone de l’hébergeur')}</p>
+    <h2 class="t3">Vos données</h2><p>Le formulaire recueille votre nom, votre téléphone, votre métier et ce que vous choisissez d’écrire. Ces informations servent uniquement à vous rappeler.</p>
     <p>Vous pouvez demander à les consulter, les corriger ou les effacer : ${todo(c.email, 'e-mail')}. En cas de désaccord, vous pouvez saisir la CNIL.</p>
     <p>Les données collectées via le formulaire de contact sont conservées pendant 3 ans à compter du dernier contact avec l’entreprise, conformément aux recommandations de la CNIL.</p>
-    <h3>Cookies</h3><p>Ce site n’en dépose aucun et ne mesure pas votre visite.</p></div></section>` },
+    <h2 class="t3">Cookies</h2><p>Ce site n’en dépose aucun et ne mesure pas votre visite.</p></div></section>` },
   ];
 };
